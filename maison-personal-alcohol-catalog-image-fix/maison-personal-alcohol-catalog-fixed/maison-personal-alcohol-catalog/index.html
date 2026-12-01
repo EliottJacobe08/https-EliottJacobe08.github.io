@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100f">
+  <title>Maison — Personal Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark">M</span>
+        <span><strong>MAISON</strong><small>PERSONAL COLLECTION</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>◫</span> Dashboard</button>
+        <button class="nav-link" data-page="catalog"><span>▦</span> Catalogo <b id="nav-count">0</b></button>
+        <button class="nav-link" data-page="favorites"><span>♡</span> Preferiti</button>
+        <button class="nav-link" data-page="shopping"><span>⌑</span> Lista acquisti</button>
+        <button class="nav-link" data-page="compare"><span>⇄</span> Confronto prezzi</button>
+        <button class="nav-link" data-page="budget"><span>◉</span> Budget</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <span class="storage-icon">✧</span>
+          <strong>La tua collezione</strong>
+          <p>I tuoi prodotti, organizzati in un unico spazio.</p>
+          <button class="text-button" id="export-side">Esporta dati JSON ↗</button>
+        </div>
+        <div class="profile"><div class="avatar">M</div><div><strong>My Collection</strong><small>Spazio personale</small></div><span class="profile-dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Apri menu">☰</button>
+        <div class="breadcrumb"><span>MAISON</span><i>/</i><strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="local-badge"><i></i> Archivio locale</span>
+          <button class="icon-btn" id="import-btn" title="Importa JSON">⇧</button>
+          <button class="primary-btn small" id="add-top">＋ Aggiungi prodotto</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><div class="eyebrow">IL TUO SPAZIO PERSONALE</div><h1>La tua collezione<span class="gold-dot">.</span></h1><p class="muted">Una panoramica di tutto ciò che hai salvato.</p></div>
+          <div class="date-chip" id="today"></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>PRODOTTI TOTALI</span><span class="stat-icon">▦</span></div><strong id="stat-total">0</strong><small>Nel tuo catalogo</small></article>
+          <article class="stat-card"><div class="stat-top"><span>ACQUISTATI</span><span class="stat-icon">✓</span></div><strong id="stat-bought">0</strong><small>Prodotti in collezione</small></article>
+          <article class="stat-card"><div class="stat-top"><span>DA ACQUISTARE</span><span class="stat-icon">⌑</span></div><strong id="stat-pending">0</strong><small>Nella tua wishlist</small></article>
+          <article class="stat-card"><div class="stat-top"><span>PREFERITI</span><span class="stat-icon">♡</span></div><strong id="stat-favs">0</strong><small>Selezionati da te</small></article>
+        </div>
+        <div class="finance-grid">
+          <article class="finance-card dark-gold"><div class="finance-label">BUDGET PREVISTO</div><div class="finance-value" id="stat-planned">CHF 0.00</div><p>Valore dei prodotti ancora da acquistare</p><div class="finance-line"><span></span></div></article>
+          <article class="finance-card"><div class="finance-label">SPESA EFFETTUATA</div><div class="finance-value" id="stat-spent">CHF 0.00</div><p>Valore dei prodotti contrassegnati come acquistati</p><div class="finance-note">Calcolato sui prezzi di riferimento</div></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">AGGIORNAMENTI</div><h2>Ultimi inserimenti</h2></div><button class="subtle-btn" data-goto="catalog">Vedi catalogo ↗</button></div>
+        <div class="product-grid compact-grid" id="recent-grid"></div>
+        <div class="empty-state" id="recent-empty"><span>✧</span><h3>La tua collezione inizia qui</h3><p>Aggiungi il primo prodotto per iniziare a organizzare il tuo catalogo.</p><button class="primary-btn" id="add-first">＋ Aggiungi prodotto</button></div>
+      </section>
+
+      <section class="page" id="page-catalog">
+        <div class="page-heading"><div><div class="eyebrow">LA RACCOLTA COMPLETA</div><h1>Catalogo<span class="gold-dot">.</span></h1><p class="muted">Tutti i prodotti salvati nel tuo archivio.</p></div><button class="primary-btn" id="add-catalog">＋ Aggiungi prodotto</button></div>
+        <div class="toolbar">
+          <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Cerca nome, marca, categoria..."></div>
+          <select id="filter-category"><option value="">Tutte le categorie</option></select>
+          <select id="filter-status"><option value="">Tutti gli stati</option><option value="pending">Da acquistare</option><option value="bought">Acquistati</option></select>
+          <select id="sort"><option value="newest">Più recenti</option><option value="name">Nome A–Z</option><option value="price-asc">Prezzo crescente</option><option value="price-desc">Prezzo decrescente</option><option value="abv">Gradazione</option><option value="volume">Volume</option></select>
+          <button class="subtle-btn" id="clear-filters">Reset</button>
+        </div>
+        <div class="filter-extra">
+          <input type="number" id="min-price" placeholder="Prezzo min. CHF" min="0">
+          <input type="number" id="max-price" placeholder="Prezzo max. CHF" min="0">
+          <input type="number" id="min-abv" placeholder="Gradazione min. %" min="0">
+          <label class="check-filter"><input type="checkbox" id="only-favs"> Solo preferiti</label>
+          <span class="result-count" id="result-count">0 prodotti</span>
+        </div>
+        <div class="product-grid" id="catalog-grid"></div>
+        <div class="empty-state hidden" id="catalog-empty"><span>⌕</span><h3>Nessun prodotto trovato</h3><p>Prova a modificare la ricerca o i filtri.</p></div>
+      </section>
+
+      <section class="page" id="page-favorites">
+        <div class="page-heading"><div><div class="eyebrow">LA TUA SELEZIONE</div><h1>Preferiti<span class="gold-dot">.</span></h1><p class="muted">I prodotti che hai contrassegnato.</p></div></div>
+        <div class="product-grid" id="favorites-grid"></div>
+        <div class="empty-state" id="favorites-empty"><span>♡</span><h3>Ancora nessun preferito</h3><p>Usa il simbolo del cuore sulle card per salvare i tuoi prodotti preferiti.</p></div>
+      </section>
+
+      <section class="page" id="page-shopping">
+        <div class="page-heading"><div><div class="eyebrow">PROSSIMI ACQUISTI</div><h1>Lista acquisti<span class="gold-dot">.</span></h1><p class="muted">I prodotti che desideri aggiungere alla tua collezione.</p></div></div>
+        <div class="shopping-summary"><div><small>PRODOTTI DA ACQUISTARE</small><strong id="shopping-count">0</strong></div><div><small>TOTALE PREVISTO</small><strong id="shopping-total">CHF 0.00</strong></div></div>
+        <div class="product-grid" id="shopping-grid"></div>
+        <div class="empty-state" id="shopping-empty"><span>⌑</span><h3>La lista è vuota</h3><p>I prodotti con stato “Da acquistare” appariranno qui.</p></div>
+      </section>
+
+      <section class="page" id="page-compare">
+        <div class="page-heading"><div><div class="eyebrow">SCELTE CONSAPEVOLI</div><h1>Confronto prezzi<span class="gold-dot">.</span></h1><p class="muted">Seleziona i prodotti per confrontare prezzi e caratteristiche.</p></div></div>
+        <div class="compare-controls"><select id="compare-select"><option value="">Seleziona un prodotto da aggiungere</option></select><button class="primary-btn" id="compare-add">＋ Aggiungi al confronto</button></div>
+        <div class="table-wrap"><table><thead><tr><th>PRODOTTO</th><th>PREZZO</th><th>VOLUME</th><th>GRADAZIONE</th><th>PREZZO / L</th><th></th></tr></thead><tbody id="compare-body"></tbody></table></div>
+        <div class="empty-state" id="compare-empty"><span>⇄</span><h3>Nessun confronto avviato</h3><p>Aggiungi due o più prodotti per confrontarne i dati.</p></div>
+        <div class="vendor-section"><div class="section-heading"><div><div class="eyebrow">MIGLIOR OFFERTA</div><h2>Confronto rivenditori</h2></div></div><div id="vendor-comparison"></div></div>
+      </section>
+
+      <section class="page" id="page-budget">
+        <div class="page-heading"><div><div class="eyebrow">PANORAMICA ECONOMICA</div><h1>Budget<span class="gold-dot">.</span></h1><p class="muted">Tieni sotto controllo il valore della tua collezione.</p></div></div>
+        <div class="budget-cards">
+          <article class="budget-card"><small>VALORE CATALOGO</small><strong id="budget-all">CHF 0.00</strong><span>Intera collezione</span></article>
+          <article class="budget-card"><small>DA ACQUISTARE</small><strong id="budget-pending">CHF 0.00</strong><span>Budget ancora previsto</span></article>
+          <article class="budget-card"><small>SPESA EFFETTUATA</small><strong id="budget-bought">CHF 0.00</strong><span>Prodotti acquistati</span></article>
+        </div>
+        <div class="budget-layout"><article class="panel"><div class="eyebrow">RIPARTIZIONE</div><h2>Stato della collezione</h2><div class="budget-bar"><span id="budget-bar-bought"></span><span id="budget-bar-pending"></span></div><div class="legend"><span><i class="dot bought"></i> Acquistati <b id="budget-bought-count">0</b></span><span><i class="dot pending"></i> Da acquistare <b id="budget-pending-count">0</b></span></div></article>
+        <article class="panel"><div class="eyebrow">RIEPILOGO</div><h2>Statistiche</h2><div class="summary-row"><span>Numero totale prodotti</span><b id="budget-total-count">0</b></div><div class="summary-row"><span>Prodotti acquistati</span><b id="budget-bought-count2">0</b></div><div class="summary-row"><span>Prodotti da acquistare</span><b id="budget-pending-count2">0</b></div><div class="summary-row"><span>Prodotti preferiti</span><b id="budget-favs-count">0</b></div></article></div>
+      </section>
+
+      <footer class="footer"><span>MAISON — PERSONAL COLLECTION</span><span>Il tuo archivio, la tua selezione.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="product-modal">
+    <div class="modal product-modal">
+      <div class="modal-header"><div><div class="eyebrow" id="modal-eyebrow">NUOVO ELEMENTO</div><h2 id="modal-title">Aggiungi prodotto</h2></div><button class="close-btn" data-close>×</button></div>
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+        <div class="form-section"><h3>01 <span>Informazioni principali</span></h3>
+          <div class="form-grid"><label class="wide">Nome prodotto *<input id="p-name" required maxlength="100" placeholder="Es. Single Malt 12 Years"></label><label>Marca<input id="p-brand" maxlength="70" placeholder="Marca"></label><label>Categoria<select id="p-category"><option value="">Seleziona categoria</option><option>Whisky</option><option>Gin</option><option>Rum</option><option>Vodka</option><option>Tequila</option><option>Vino</option><option>Champagne</option><option>Birra</option><option>Liquore</option><option>Altro</option></select></label><label>Paese di origine<input id="p-country" placeholder="Es. Scozia"></label><label>Immagine (URL)<input id="p-image" type="url" placeholder="https://..."></label><label class="wide">Carica immagine<input id="p-upload" type="file" accept="image/*"><small class="field-hint">Il file viene salvato localmente nel browser.</small></label></div>
+        </div>
+        <div class="form-section"><h3>02 <span>Descrizione e note</span></h3><div class="form-grid"><label class="wide">Descrizione<textarea id="p-description" rows="3" placeholder="Descrizione del prodotto..."></textarea></label><label class="wide">Note personali<textarea id="p-notes" rows="2" placeholder="Le tue annotazioni..."></textarea></label></div></div>
+        <div class="form-section"><h3>03 <span>Caratteristiche tecniche</span></h3><div class="form-grid"><label>Gradazione (% vol)<input id="p-abv" type="number" min="0" max="100" step="0.1" placeholder="40"></label><label>Volume (ml)<input id="p-volume" type="number" min="1" step="1" placeholder="700"></label></div></div>
+        <div class="form-section"><h3>04 <span>Rivenditori <small>— massimo 3</small></span></h3><div id="vendor-fields"></div><button type="button" class="subtle-btn" id="add-vendor">＋ Aggiungi rivenditore</button></div>
+        <div class="form-section"><h3>05 <span>Gestione</span></h3><div class="form-grid"><label>Stato<select id="p-status"><option value="pending">Da acquistare</option><option value="bought">Acquistato</option></select></label><label class="toggle-label"><input id="p-favorite" type="checkbox"> <span>♡</span> Aggiungi ai preferiti</label></div></div>
+        <div class="modal-actions"><button type="button" class="subtle-btn" data-close>Annulla</button><button type="submit" class="primary-btn">Salva prodotto</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detail-modal"><div class="modal detail-modal"><div class="modal-header"><div><div class="eyebrow">SCHEDA PRODOTTO</div><h2>Dettagli</h2></div><button class="close-btn" data-close>×</button></div><div id="detail-content"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <script src="app.js"></script>
+</body>
+</html>

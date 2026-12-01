@@ -1,0 +1,6 @@
+{
+  "app": "Maison Personal Catalog",
+  "version": 1,
+  "description": "Formato di esempio per importare/esportare il catalogo. I prodotti inseriti nell'app vengono salvati nel browser.",
+  "products": []
+}
